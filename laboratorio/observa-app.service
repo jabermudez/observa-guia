@@ -1,0 +1,16 @@
+[Unit]
+Description=Aplicacion de practica Observa
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=observa
+Group=observa
+StateDirectory=observa-app
+ExecStart=/usr/bin/python3 /opt/observa/app.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

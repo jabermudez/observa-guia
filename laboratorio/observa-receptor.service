@@ -1,0 +1,15 @@
+[Unit]
+Description=Receptor local de alertas
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=observa
+Group=observa
+ExecStart=/usr/bin/python3 -u /opt/observa/receptor.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

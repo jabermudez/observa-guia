@@ -1,0 +1,24 @@
+groups:
+  - name: observa
+    rules:
+      - alert: LinuxSinMetricas
+        expr: up{job="linux"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node Exporter no responde"
+      - alert: AplicacionSinMetricas
+        expr: up{job="aplicacion"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No se pueden leer las metricas de la aplicacion"
+      - alert: AplicacionConErrores
+        expr: sum(rate(lab_requests_total{status="503"}[1m])) / clamp_min(sum(rate(lab_requests_total[1m])), 0.001) > 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mas del 5 por ciento de solicitudes falla"
